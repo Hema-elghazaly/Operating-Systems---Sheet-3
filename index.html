@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems - Sheet #3 Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .essay-question {
+            background-color: #fff3e0;
+            border-left: 5px solid #f57c00;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .optional {
+            background-color: #e8f5e8;
+            border-left: 5px solid #43a047;
+        }
+
+        .essay-answer {
+            background-color: #f0f7ff;
+            border-left: 5px solid #1976d2;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+        }
+
+        .mcq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(550px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .mcq-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .mcq-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mcq-question {
+            color: #c62828;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .mcq-options {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .correct-answer {
+            background-color: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+        .process-lifecycle {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .state-box {
+            background: #e3f2fd;
+            border: 2px solid #1976d2;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            width: 150px;
+            margin: 10px;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #666;
+            align-self: center;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .mcq-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .process-lifecycle {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Operating Systems - Sheet #3 By / Gazaliano Web</h1>
+            <div class="subtitle">
+                Process Management & Inter-Process Communication
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Essay Questions Section -->
+            <div class="section">
+                <h2 class="section-title">Essay Questions & Solutions</h2>
+                
+                <!-- Essay Question 1 -->
+                <div class="essay-question">
+                    Question 1: Explain the lifecycle of a process from creation to termination. Include state transitions, PCB roles, and context switching.
+                </div>
+                <div class="essay-answer">
+                    <p>The lifecycle of a process follows a series of states from creation to termination:</p>
+                    
+                    <div class="process-lifecycle">
+                        <div class="state-box">
+                            <strong>NEW</strong><br>
+                            Process is being created
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="state-box">
+                            <strong>READY</strong><br>
+                            Waiting for CPU allocation
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="state-box">
+                            <strong>RUNNING</strong><br>
+                            Instructions are executing
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="state-box">
+                            <strong>WAITING</strong><br>
+                            Waiting for I/O or event
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="state-box">
+                            <strong>TERMINATED</strong><br>
+                            Process has finished
+                        </div>
+                    </div>
+                    
+                    <p><strong>State Transitions:</strong></p>
+                    <ol>
+                        <li><strong>NEW → READY:</strong> When the OS has allocated necessary resources and the process is ready to run.</li>
+                        <li><strong>READY → RUNNING:</strong> When the short-term scheduler selects the process for execution.</li>
+                        <li><strong>RUNNING → READY:</strong> When the process's time quantum expires or a higher priority process becomes ready.</li>
+                        <li><strong>RUNNING → WAITING:</strong> When the process requests an I/O operation or waits for an event.</li>
+                        <li><strong>WAITING → READY:</strong> When the I/O operation completes or the awaited event occurs.</li>
+                        <li><strong>RUNNING → TERMINATED:</strong> When the process completes execution or is explicitly killed.</li>
+                    </ol>
+                    
+                    <p><strong>Process Control Block (PCB) Role:</strong> The PCB is a data structure maintained by the OS for each process. It stores:</p>
+                    <ul>
+                        <li><strong>Process State:</strong> Current state (new, ready, running, etc.)</li>
+                        <li><strong>Process ID (PID):</strong> Unique identifier</li>
+                        <li><strong>Program Counter:</strong> Address of next instruction</li>
+                        <li><strong>CPU Registers:</strong> Register contents for context switching</li>
+                        <li><strong>CPU Scheduling Information:</strong> Priority, scheduling parameters</li>
+                        <li><strong>Memory Management Information:</strong> Base/limit registers, page tables</li>
+                        <li><strong>Accounting Information:</strong> CPU time used, time limits</li>
+                        <li><strong>I/O Status Information:</strong> List of I/O devices allocated</li>
+                    </ul>
+                    
+                    <p><strong>Context Switching:</strong> The mechanism of saving the state of a running process and restoring the state of another process. When a context switch occurs:</p>
+                    <ol>
+                        <li>The OS saves the current process's context (registers, PC, etc.) to its PCB</li>
+                        <li>The OS loads the next process's context from its PCB into CPU registers</li>
+                        <li>The OS updates memory management data structures</li>
+                        <li>Execution resumes at the saved program counter of the new process</li>
+                    </ol>
+                    <p>Context switching is overhead—pure system work that doesn't execute user code. Modern CPUs have hardware support to make it faster, but it still impacts performance, especially with high switch rates.</p>
+                </div>
+                
+                <!-- Essay Question 2 -->
+                <div class="essay-question">
+                    Question 2: Compare and contrast shared memory and message passing as inter-process communication (IPC) mechanisms. Provide real-world use cases where each is more suitable.
+                </div>
+                <div class="essay-answer">
+                    <p><strong>Shared Memory IPC:</strong></p>
+                    <ul>
+                        <li><strong>Mechanism:</strong> Processes share a region of memory that both can read/write directly.</li>
+                        <li><strong>Synchronization Required:</strong> Yes, explicit (semaphores, mutexes) to prevent race conditions.</li>
+                        <li><strong>Speed:</strong> Very fast—once set up, communication happens at memory speed.</li>
+                        <li><strong>Setup Overhead:</strong> Higher initial setup (creating shared segment, attaching).</li>
+                        <li><strong>System Calls:</strong> Mainly during setup; actual data transfer requires no kernel intervention.</li>
+                        <li><strong>Examples:</strong> POSIX shm_open(), Windows memory-mapped files.</li>
+                    </ul>
+                    
+                    <p><strong>Message Passing IPC:</strong></p>
+                    <ul>
+                        <li><strong>Mechanism:</strong> Processes communicate by sending and receiving messages through the OS.</li>
+                        <li><strong>Synchronization Required:</strong> Built-in—send/receive operations synchronize automatically.</li>
+                        <li><strong>Speed:</strong> Slower—each message requires kernel intervention.</li>
+                        <li><strong>Setup Overhead:</strong> Lower per-message setup, but each transfer has overhead.</li>
+                        <li><strong>System Calls:</strong> Every send/receive operation requires a system call.</li>
+                        <li><strong>Examples:</strong> Pipes, sockets, message queues, MPI.</li>
+                    </ul>
+                    
+                    <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+                        <tr style="background-color: #e3f2fd;">
+                            <th style="padding: 12px; border: 1px solid #bbb;">Aspect</th>
+                            <th style="padding: 12px; border: 1px solid #bbb;">Shared Memory</th>
+                            <th style="padding: 12px; border: 1px solid #bbb;">Message Passing</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Communication Speed</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Very Fast</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Slower</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Synchronization</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Programmer's responsibility</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Built into mechanism</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Kernel Involvement</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Only during setup</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Every transfer</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Best For</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Large data volumes, performance-critical</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Smaller messages, distributed systems</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Real-World Use Cases:</strong></p>
+                    
+                    <p><strong>Shared Memory is more suitable for:</strong></p>
+                    <ol>
+                        <li><strong>Database Systems:</strong> Shared buffer pools between database processes for caching frequently accessed data.</li>
+                        <li><strong>Scientific Computing:</strong> Large matrices shared between computational processes on the same machine.</li>
+                        <li><strong>Graphics Processing:</strong> Texture data shared between rendering processes in game engines.</li>
+                        <li><strong>Real-time Systems:</strong> Sensor data shared between control processes where latency is critical.</li>
+                    </ol>
+                    
+                    <p><strong>Message Passing is more suitable for:</strong></p>
+                    <ol>
+                        <li><strong>Client-Server Applications:</strong> Web servers communicating with browsers over sockets.</li>
+                        <li><strong>Microservices Architecture:</strong> Services communicating via REST APIs or message queues (RabbitMQ, Kafka).</li>
+                        <li><strong>Distributed Systems:</strong> Processes on different machines (must use message passing).</li>
+                        <li><strong>Shell Pipelines:</strong> Unix commands connected via pipes (ls | grep | sort).</li>
+                        <li><strong>Mobile Apps:</strong> Communication between app components or with system services.</li>
+                    </ol>
+                    
+                    <p><strong>Hybrid Approach:</strong> Many systems use both. For example, a database might use shared memory for cache coordination between processes on the same server, but message passing (TCP/IP) for replication to other servers.</p>
+                </div>
+                
+                <!-- Essay Question 3 -->
+                <div class="essay-question">
+                    Question 3: Describe the roles of the short-term, long-term, and medium-term schedulers in process management. How do they impact system performance?
+                </div>
+                <div class="essay-answer">
+                    <p>Operating systems typically employ three types of schedulers that operate at different time scales and decision levels:</p>
+                    
+                    <p><strong>1. Long-Term Scheduler (Job Scheduler):</strong></p>
+                    <ul>
+                        <li><strong>Frequency:</strong> Runs infrequently (seconds/minutes)</li>
+                        <li><strong>Decision:</strong> Selects processes from the job pool to load into memory (ready queue)</li>
+                        <li><strong>Goal:</strong> Control the <strong>degree of multiprogramming</strong> (number of processes in memory)</li>
+                        <li><strong>Performance Impact:</strong>
+                            <ul>
+                                <li>Balances mix of I/O-bound and CPU-bound processes</li>
+                                <li>Too many processes → thrashing (excessive paging)</li>
+                                <li>Too few processes → poor resource utilization</li>
+                                <li>Critical for batch systems; less used in time-sharing</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>2. Short-Term Scheduler (CPU Scheduler):</strong></p>
+                    <ul>
+                        <li><strong>Frequency:</strong> Runs very frequently (milliseconds)</li>
+                        <li><strong>Decision:</strong> Selects which ready process runs next on the CPU</li>
+                        <li><strong>Goal:</strong> Maximize CPU utilization and provide fair/quick response</li>
+                        <li><strong>Performance Impact:</strong>
+                            <ul>
+                                <li>Directly affects <strong>CPU utilization</strong> and <strong>response time</strong></li>
+                                <li>Uses algorithms like Round Robin, Priority, Multilevel Queue</li>
+                                <li>Must be very fast (invoked on clock ticks, I/O completions, etc.)</li>
+                                <li>Most visible to users in interactive systems</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>3. Medium-Term Scheduler (Swapper):</strong></p>
+                    <ul>
+                        <li><strong>Frequency:</strong> Runs occasionally (seconds)</li>
+                        <li><strong>Decision:</strong> Swaps processes between memory and disk</li>
+                        <li><strong>Goal:</strong> Manage memory allocation and improve process mix</li>
+                        <li><strong>Performance Impact:</strong>
+                            <ul>
+                                <li>Reduces degree of multiprogramming when memory is overcommitted</li>
+                                <li>Can swap out blocked processes to free memory</li>
+                                <li>Helps manage system load and prevent thrashing</li>
+                                <li>Swapping has high I/O cost, so must be used judiciously</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+                        <tr style="background-color: #e3f2fd;">
+                            <th style="padding: 12px; border: 1px solid #bbb;">Scheduler Type</th>
+                            <th style="padding: 12px; border: 1px solid #bbb;">Decision Frequency</th>
+                            <th style="padding: 12px; border: 1px solid #bbb;">Primary Goal</th>
+                            <th style="padding: 12px; border: 1px solid #bbb;">Performance Metric Affected</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Long-Term</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Seconds to minutes</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Control multiprogramming level</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Throughput, system load</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Short-Term</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Milliseconds</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">CPU allocation</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Response time, CPU utilization</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Medium-Term</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Seconds</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Memory management</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Memory utilization, swapping overhead</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Interaction Between Schedulers:</strong></p>
+                    <ol>
+                        <li>Long-term scheduler admits processes into system → places in ready queue</li>
+                        <li>Short-term scheduler picks from ready queue for CPU execution</li>
+                        <li>If process blocks for I/O, it moves to wait queue</li>
+                        <li>When memory becomes scarce, medium-term scheduler may swap out some processes to disk</li>
+                        <li>When swapped-out processes become ready, medium-term scheduler swaps them back in</li>
+                    </ol>
+                    
+                    <p><strong>Modern Systems:</strong> Many modern time-sharing systems (Linux, Windows) primarily use short-term and medium-term schedulers. The long-term scheduler's role is diminished because:</p>
+                    <ul>
+                        <li>Processes are created interactively by users</li>
+                        <li>Virtual memory allows many processes to reside in memory</li>
+                        <li>The medium-term scheduler effectively controls active process count via swapping</li>
+                    </ul>
+                    <p>However, the concepts remain important for understanding system performance trade-offs.</p>
+                </div>
+                
+                <!-- Essay Question 4 -->
+                <div class="essay-question">
+                    Question 4: Discuss process creation and termination in UNIX systems using fork(), exec(), and wait(). Include explanations of parent-child relationships, zombies, and orphans.
+                </div>
+                <div class="essay-answer">
+                    <p>UNIX/Linux process management revolves around three fundamental system calls: <strong>fork()</strong>, <strong>exec()</strong>, and <strong>wait()</strong>.</p>
+                    
+                    <p><strong>1. fork() - Process Creation:</strong></p>
+                    <ul>
+                        <li>Creates a new process (child) that is an <strong>exact duplicate</strong> of the calling process (parent)</li>
+                        <li>After fork():
+                            <ul>
+                                <li>Two identical processes exist (same code, data, open files)</li>
+                                <li>Both continue execution from the instruction after fork()</li>
+                                <li>fork() returns:
+                                    <ul>
+                                        <li><strong>0 to the child process</strong></li>
+                                        <li><strong>Child's PID to the parent process</strong></li>
+                                        <li><strong>-1 if error</strong> (no child created)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>Example:
+                            <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+pid_t pid = fork();
+if (pid == 0) {
+    // Child process code
+} else if (pid > 0) {
+    // Parent process code
+} else {
+    // fork() failed
+}</pre>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>2. exec() Family - Program Execution:</strong></p>
+                    <ul>
+                        <li>Replaces the current process's memory space with a new program</li>
+                        <li>Various versions: execl(), execv(), execle(), etc.</li>
+                        <li>Does not create a new process; the PID remains the same</li>
+                        <li>On success: does not return (new program takes over)</li>
+                        <li>On failure: returns -1</li>
+                        <li>Typical pattern: fork() then exec() in child
+                            <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+if (fork() == 0) {
+    execl("/bin/ls", "ls", "-l", NULL);
+    // If exec returns, there was an error
+    exit(1);
+}
+// Parent continues here</pre>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>3. wait() / waitpid() - Process Synchronization:</strong></p>
+                    <ul>
+                        <li>Parent waits for child process to terminate</li>
+                        <li>Blocks parent until child exits (or specified condition)</li>
+                        <li>Returns child's PID and exit status</li>
+                        <li>Allows parent to clean up child resources</li>
+                        <li>Example:
+                            <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+int status;
+pid_t child_pid = wait(&status);
+if (WIFEXITED(status)) {
+    printf("Child exited with status %d\n", WEXITSTATUS(status));
+}</pre>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>Parent-Child Relationships:</strong></p>
+                    <ul>
+                        <li>Processes form a tree structure with init process (PID 1) as root</li>
+                        <li>Parent can have multiple children; each child has exactly one parent</li>
+                        <li>When parent terminates before child, child becomes orphan (see below)</li>
+                        <li>Process groups and sessions build upon parent-child relationships</li>
+                    </ul>
+                    
+                    <p><strong>Zombie Processes:</strong></p>
+                    <ul>
+                        <li>A process that has terminated but whose exit status hasn't been collected by its parent</li>
+                        <li>Remains in process table as a "defunct" process</li>
+                        <li>Created when: Child exits but parent hasn't called wait()</li>
+                        <li>Zombies don't use CPU or memory (just PID and exit status in process table)</li>
+                        <li>Problem if many accumulate (consume limited PIDs)</li>
+                        <li>Solution: Parent must call wait() or signal handler for SIGCHLD</li>
+                    </ul>
+                    
+                    <p><strong>Orphan Processes:</strong></p>
+                    <ul>
+                        <li>A process whose parent has terminated</li>
+                        <li>UNIX solution: Orphan is adopted by init process (PID 1)</li>
+                        <li>init periodically calls wait() to collect orphans' exit status</li>
+                        <li>Orphans continue running normally, just with a new parent</li>
+                    </ul>
+                    
+                    <p><strong>Complete Lifecycle Example:</strong></p>
+                    <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main() {
+    pid_t pid = fork();
+    
+    if (pid == 0) {  // Child
+        printf("Child PID: %d\n", getpid());
+        // Child does some work, then exits
+        sleep(2);
+        return 42;  // Exit status
+    } 
+    else if (pid > 0) {  // Parent
+        printf("Parent PID: %d, Child PID: %d\n", getpid(), pid);
+        int status;
+        wait(&status);  // Wait for child
+        if (WIFEXITED(status)) {
+            printf("Child exited with: %d\n", WEXITSTATUS(status));
+        }
+    }
+    return 0;
+}</pre>
+                    <p>This pattern (fork-exec-wait) is fundamental to UNIX process management and shell operation.</p>
+                </div>
+                
+                <!-- Essay Question 5 -->
+                <div class="essay-question">
+                    Question 5: Evaluate the importance of context switching in multitasking systems. What are its advantages and performance trade-offs?
+                </div>
+                <div class="essay-answer">
+                    <p>Context switching is the fundamental mechanism that enables multitasking—the illusion of multiple processes running concurrently on a single CPU.</p>
+                    
+                    <p><strong>Importance of Context Switching:</strong></p>
+                    <ol>
+                        <li><strong>Enables Multitasking:</strong> Without context switching, only one process could run at a time until completion.</li>
+                        <li><strong>Improves Responsiveness:</strong> Allows rapid switching between processes, giving users interactive response.</li>
+                        <li><strong>Enables Concurrency:</strong> Overlaps CPU execution with I/O operations of different processes.</li>
+                        <li><strong>Facilitates Time-Sharing:</strong> Implements fair CPU allocation among multiple users/processes.</li>
+                        <li><strong>Supports Priority Scheduling:</strong> Allows higher-priority processes to preempt lower-priority ones.</li>
+                        <li><strong>Enables System Services:</strong> Allows kernel to handle interrupts and system calls while user processes run.</li>
+                    </ol>
+                    
+                    <p><strong>Context Switch Process:</strong></p>
+                    <ol>
+                        <li>Save current process's context (registers, PC, state) to its PCB</li>
+                        <li>Update PCB state (RUNNING → READY or WAITING)</li>
+                        <li>Select next process to run (scheduler decision)</li>
+                        <li>Update memory management (MMU registers, TLB flush if needed)</li>
+                        <li>Load new process's context from its PCB</li>
+                        <li>Update PCB state (READY → RUNNING)</li>
+                        <li>Jump to saved program counter of new process</li>
+                    </ol>
+                    
+                    <p><strong>Advantages:</strong></p>
+                    <ul>
+                        <li><strong>High CPU Utilization:</strong> CPU rarely idle—when one process blocks, another runs</li>
+                        <li><strong>Interactive Response:</strong> Users get quick feedback even with many running processes</li>
+                        <li><strong>Fair Resource Allocation:</strong> Multiple processes get CPU time proportionally</li>
+                        <li><strong>System Stability:</strong> Buggy/misbehaving processes can be preempted</li>
+                        <li><strong>Real-time Support:</strong> Critical processes can interrupt less important ones</li>
+                    </ul>
+                    
+                    <p><strong>Performance Trade-offs and Overhead:</strong></p>
+                    <ul>
+                        <li><strong>Direct CPU Overhead:</strong> Time spent saving/restoring contexts (registers, FPU state, etc.)
+                            <ul>
+                                <li>Typical cost: 1-100 microseconds per switch</li>
+                                <li>Depends on CPU architecture, amount of state to save</li>
+                            </ul>
+                        </li>
+                        <li><strong>Cache and TLB Performance:</strong>
+                            <ul>
+                                <li>Process switch → cache pollution (new process's data replaces old)</li>
+                                <li>TLB (Translation Lookaside Buffer) often flushed or tagged with ASID</li>
+                                <li>Can cause significant performance penalty after switch</li>
+                            </ul>
+                        </li>
+                        <li><strong>Scheduling Overhead:</strong> Time to run scheduler algorithm to pick next process</li>
+                        <li><strong>Memory Management Overhead:</strong> Updating page tables, MMU registers</li>
+                        <li><strong>I/O Device State:</strong> Some devices may need state saved/restored</li>
+                    </ul>
+                    
+                    <p><strong>Optimization Techniques:</strong></p>
+                    <ol>
+                        <li><strong>Hardware Support:</strong> Modern CPUs have fast context switch instructions</li>
+                        <li><strong>Lazy Context Switching:</strong> Defer saving/restoring FPU state until actually used</li>
+                        <li><strong>TLB Tagging:</strong> Use Address Space Identifiers (ASIDs) to avoid TLB flushes</li>
+                        <li><strong>Efficient Scheduling:</strong> Reduce switch frequency when possible</li>
+                        <li><strong>Threads Instead of Processes:</strong> Thread switches cheaper (share address space)</li>
+                    </ol>
+                    
+                    <p><strong>When Context Switching Occurs:</strong></p>
+                    <ul>
+                        <li><strong>Voluntarily:</strong> Process blocks for I/O, yields CPU, terminates</li>
+                        <li><strong>Involuntarily:</strong> Time quantum expires, higher-priority process becomes ready</li>
+                        <li><strong>System Events:</strong> Interrupt handling, system calls requiring kernel mode</li>
+                    </ul>
+                    
+                    <p><strong>Balance Point:</strong> Systems must balance:</p>
+                    <ul>
+                        <li>Too frequent switching → high overhead, poor throughput</li>
+                        <li>Too infrequent switching → poor response time, unfair allocation</li>
+                    </ul>
+                    <p>The optimal balance depends on workload: CPU-bound processes benefit from longer quantums; I/O-bound/interactive processes need shorter quantums for responsiveness.</p>
+                    
+                    <p><strong>Modern Trends:</strong></p>
+                    <ul>
+                        <li>Multicore systems reduce need for context switching (processes can run truly concurrently)</li>
+                        <li>But increase need for synchronization and cache coherency management</li>
+                        <li>Virtualization adds another layer (VMM context switches between VMs)</li>
+                    </ul>
+                    <p>Despite overhead, context switching remains essential—the cost is the price paid for multitasking capability.</p>
+                </div>
+                
+                <!-- Optional Essay Question 6 -->
+                <div class="essay-question optional">
+                    Question 6 (Optional): Explain the producer-consumer problem using both shared memory and message passing approaches. Highlight synchronization challenges.
+                </div>
+                <div class="essay-answer">
+                    <p>The producer-consumer problem is a classic synchronization problem where:</p>
+                    <ul>
+                        <li><strong>Producer:</strong> Generates data and puts it into a buffer</li>
+                        <li><strong>Consumer:</strong> Takes data from buffer and processes it</li>
+                        <li><strong>Buffer:</strong> Fixed-size storage between them</li>
+                    </ul>
+                    <p>Challenges: Prevent overflow (producer adding to full buffer), underflow (consumer taking from empty buffer), and race conditions.</p>
+                    
+                    <p><strong>1. Shared Memory Solution:</strong></p>
+                    <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+#define BUFFER_SIZE 10
+
+int buffer[BUFFER_SIZE];
+int in = 0;  // Next free position
+int out = 0; // First filled position
+int count = 0; // Number of items
+
+// Producer
+void producer() {
+    while (true) {
+        item = produce_item();
+        
+        while (count == BUFFER_SIZE) 
+            ; // Wait if buffer full
+        
+        buffer[in] = item;
+        in = (in + 1) % BUFFER_SIZE;
+        count++;
+    }
+}
+
+// Consumer
+void consumer() {
+    while (true) {
+        while (count == 0) 
+            ; // Wait if buffer empty
+        
+        item = buffer[out];
+        out = (out + 1) % BUFFER_SIZE;
+        count--;
+        
+        consume_item(item);
+    }
+}</pre>
+                    <p><strong>Synchronization Challenges with Shared Memory:</strong></p>
+                    <ul>
+                        <li><strong>Race Condition:</strong> Both producer and consumer modify 'count' concurrently</li>
+                        <li><strong>Critical Section Problem:</strong> Access to shared variables (count, in, out) must be mutually exclusive</li>
+                        <li><strong>Busy Waiting:</strong> The while loops waste CPU (spinlock)</li>
+                        <li><strong>Solution:</strong> Use semaphores or mutexes:
+                            <ul>
+                                <li>mutex: Mutual exclusion for buffer access</li>
+                                <li>empty: Counts empty slots (initially BUFFER_SIZE)</li>
+                                <li>full: Counts filled slots (initially 0)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>2. Message Passing Solution:</strong></p>
+                    <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+// Using message queues or pipes
+#define MAX_MESSAGES 10
+
+// Producer
+void producer() {
+    while (true) {
+        item = produce_item();
+        send(consumer_mailbox, &item, sizeof(item));
+        // send() blocks if queue full (automatic synchronization)
+    }
+}
+
+// Consumer
+void consumer() {
+    while (true) {
+        receive(producer_mailbox, &item, sizeof(item));
+        // receive() blocks if queue empty
+        consume_item(item);
+    }
+}</pre>
+                    <p><strong>Synchronization with Message Passing:</strong></p>
+                    <ul>
+                        <li><strong>Built-in Synchronization:</strong> send() and receive() typically block when queue is full/empty</li>
+                        <li><strong>No explicit locks needed:</strong> Message queue handles synchronization internally</li>
+                        <li><strong>Automatic buffer management:</strong> OS manages queue storage</li>
+                        <li><strong>Can be blocking or non-blocking:</strong> Depending on API flags</li>
+                    </ul>
+                    
+                    <p><strong>Comparison:</strong></p>
+                    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background-color: #e3f2fd;">
+                            <th style="padding: 10px; border: 1px solid #bbb;">Aspect</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">Shared Memory</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">Message Passing</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Synchronization</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Programmer's responsibility (semaphores, mutexes)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Built into communication primitives</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Performance</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Faster (once set up)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Slower (system calls per transfer)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Complexity</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Higher (must handle all synchronization)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Lower (OS handles synchronization)</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Flexibility</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">More flexible (any data structure possible)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Limited to message format</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Real-World Examples:</strong></p>
+                    <ul>
+                        <li><strong>Shared Memory:</strong> Video streaming buffer between decoder and display driver</li>
+                        <li><strong>Message Passing:</strong> Print spooler (producer: apps send print jobs; consumer: printer driver)</li>
+                        <li><strong>Both:</strong> Database systems use shared memory for buffer pool, message passing for client-server communication</li>
+                    </ul>
+                    
+                    <p><strong>Modern Approaches:</strong> Many systems use higher-level abstractions:</p>
+                    <ul>
+                        <li><strong>Blocking Queues:</strong> Java's BlockingQueue, Python's queue.Queue</li>
+                        <li><strong>Channels:</strong> Go's channels, Rust's std::sync::mpsc</li>
+                        <li><strong>Stream Processing:</strong> Kafka, RabbitMQ for distributed producer-consumer</li>
+                    </ul>
+                    <p>These abstractions handle synchronization internally, reducing programmer error.</p>
+                </div>
+                
+                <!-- Optional Essay Question 7 -->
+                <div class="essay-question optional">
+                    Question 7 (Optional): Describe how Linux represents processes using task struct, and compare it to general PCB structure used in other operating systems.
+                </div>
+                <div class="essay-answer">
+                    <p>In Linux, each process is represented by a <strong>task_struct</strong> (defined in include/linux/sched.h), which is the Linux equivalent of a Process Control Block (PCB).</p>
+                    
+                    <p><strong>Linux task_struct Key Components:</strong></p>
+                    <ol>
+                        <li><strong>Process State:</strong> TASK_RUNNING, TASK_INTERRUPTIBLE, TASK_UNINTERRUPTIBLE, etc.</li>
+                        <li><strong>Process Identification:</strong>
+                            <ul>
+                                <li>pid_t pid (process ID)</li>
+                                <li>pid_t tgid (thread group ID = PID of thread group leader)</li>
+                                <li>Credentials (uid, gid, euid, egid)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Scheduling Information:</strong>
+                            <ul>
+                                <li>Priority (static, dynamic, real-time)</li>
+                                <li>Scheduling policy (SCHED_NORMAL, SCHED_FIFO, SCHED_RR)</li>
+                                <li>Time slices, CPU usage statistics</li>
+                            </ul>
+                        </li>
+                        <li><strong>Memory Management:</strong>
+                            <ul>
+                                <li>mm_struct pointer (memory descriptor)</li>
+                                <li>Page tables, virtual memory areas (VMAs)</li>
+                            </ul>
+                        </li>
+                        <li><strong>File System Information:</strong>
+                            <ul>
+                                <li>files_struct pointer (open files table)</li>
+                                <li>Current directory, root directory</li>
+                            </ul>
+                        </li>
+                        <li><strong>Signal Handling:</strong>
+                            <ul>
+                                <li>Signal handlers, pending signals, blocked signals</li>
+                            </ul>
+                        </li>
+                        <li><strong>Process Relationships:</strong>
+                            <ul>
+                                <li>Parent, children, siblings pointers</li>
+                                <li>Process group, session</li>
+                            </ul>
+                        </li>
+                        <li><strong>Thread Information:</strong>
+                            <ul>
+                                <li>For threads: pointer to shared process resources</li>
+                                <li>Thread-local storage</li>
+                            </ul>
+                        </li>
+                        <li><strong>Kernel Stack:</strong> Separate stack for kernel-mode execution</li>
+                        <li><strong>Accounting:</strong> CPU times, page faults, context switch count</li>
+                    </ol>
+                    
+                    <p><strong>Key Linux-Specific Features:</strong></p>
+                    <ul>
+                        <li><strong>Threads as Lightweight Processes:</strong> In Linux, threads are just processes that share certain resources (address space, files). Each thread has its own task_struct.</li>
+                        <li><strong>Completely Fair Scheduler (CFS):</strong> task_struct contains CFS-specific fields like vruntime (virtual runtime).</li>
+                        <li><strong>Namespaces Support:</strong> For containerization (PID namespaces, network namespaces, etc.).</li>
+                        <li><strong>Control Groups (cgroups):</strong> Resource limits and accounting.</li>
+                        <li><strong>Seccomp:</strong> Secure computing mode filters.</li>
+                    </ul>
+                    
+                    <p><strong>Comparison with General PCB Structure:</strong></p>
+                    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background-color: #e3f2fd;">
+                            <th style="padding: 10px; border: 1px solid #bbb;">Component</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">General PCB</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">Linux task_struct</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Process State</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Basic states (Ready, Running, Waiting)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">More granular (TASK_INTERRUPTIBLE, TASK_UNINTERRUPTIBLE, etc.)</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Thread Support</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">May have separate TCB (Thread Control Block)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Threads are processes; same structure with shared resources</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Scheduling</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Basic priority, time quantum</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">CFS with vruntime, multiple scheduling classes</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Memory Management</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Page table pointer, memory limits</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">mm_struct with VMAs, memory policies</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Modern Features</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Basic features only</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Namespaces, cgroups, seccomp, capabilities</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Size</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Small to medium</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Large (~1.7KB on 64-bit, ~100+ fields)</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Linux vs. Windows PCB Comparison:</strong></p>
+                    <ul>
+                        <li><strong>Windows:</strong> Uses Executive Process Block (EPROCESS) and Kernel Process Block (KPROCESS)
+                            <ul>
+                                <li>More object-oriented design (Windows Kernel objects)</li>
+                                <li>Separate thread representation (ETHREAD, KTHREAD)</li>
+                                <li>Different security model (access tokens, security descriptors)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Linux:</strong> Single unified task_struct for both processes and threads</li>
+                    </ul>
+                    
+                    <p><strong>Linux vs. Traditional UNIX:</strong></p>
+                    <ul>
+                        <li><strong>Traditional UNIX (BSD, System V):</strong> Simpler proc structure
+                            <ul>
+                                <li>Less features, smaller size</li>
+                                <li>Different thread models (many:1, 1:1, etc.)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Linux:</strong> Evolved to support many modern features while maintaining UNIX philosophy</li>
+                    </ul>
+                    
+                    <p><strong>Memory Layout Example:</strong></p>
+                    <pre style="background:#f5f5f5; padding:10px; border-radius:5px; margin:10px 0;">
+struct task_struct {
+    volatile long state;                    // Process state
+    void *stack;                            // Kernel stack
+    atomic_t usage;
+    pid_t pid;                              // Process ID
+    pid_t tgid;                             // Thread group ID
+    struct task_struct *parent;             // Parent process
+    struct list_head children;              // List of children
+    struct mm_struct *mm;                   // Memory descriptor
+    struct fs_struct *fs;                   // Filesystem info
+    struct files_struct *files;             // Open files
+    struct signal_struct *signal;           // Signal handling
+    // ... many more fields (100+)
+};</pre>
+                    
+                    <p><strong>Evolution:</strong> task_struct has grown significantly over Linux versions:</p>
+                    <ul>
+                        <li>Linux 1.0 (1994): ~1KB, simple structure</li>
+                        <li>Linux 2.6 (2003): ~1.5KB, added scheduler improvements</li>
+                        <li>Linux 4.x (2015+): ~1.7KB, added namespaces, cgroups2, etc.</li>
+                    </ul>
+                    <p>Despite its size, Linux remains efficient through careful design and caching of frequently accessed fields.</p>
+                </div>
+                
+                <!-- Optional Essay Question 8 -->
+                <div class="essay-question optional">
+                    Question 8 (Optional): Analyze Chrome's multi-process browser architecture. How does it improve security and stability compared to single-process browsers?
+                </div>
+                <div class="essay-answer">
+                    <p>Google Chrome introduced a revolutionary multi-process architecture that fundamentally changed web browser design. Unlike traditional single-process browsers (like older Firefox or Internet Explorer), Chrome uses separate processes for different components.</p>
+                    
+                    <p><strong>Chrome's Process Architecture:</strong></p>
+                    <ol>
+                        <li><strong>Browser Process (Main Process):</strong>
+                            <ul>
+                                <li>One instance only</li>
+                                <li>Manages UI, tabs, windows, network requests</li>
+                                <li>Coordinates all other processes</li>
+                            </ul>
+                        </li>
+                        <li><strong>Renderer Processes:</strong>
+                            <ul>
+                                <li>One per tab (by default)</li>
+                                <li>Renders web content (HTML, CSS, JavaScript)</li>
+                                <li>Sandboxed: Limited system access</li>
+                                <li>Uses Blink rendering engine, V8 JavaScript engine</li>
+                            </ul>
+                        </li>
+                        <li><strong>GPU Process:</strong>
+                            <ul>
+                                <li>Handles GPU acceleration</li>
+                                <li>Isolates GPU driver crashes</li>
+                            </ul>
+                        </li>
+                        <li><strong>Utility Processes:</strong>
+                            <ul>
+                                <li>Audio, video decoding</li>
+                                <li>Network service</li>
+                                <li>Storage service</li>
+                            </ul>
+                        </li>
+                        <li><strong>Plugin Processes (deprecated):</strong>
+                            <ul>
+                                <li>Previously for Flash, PDF viewer (now built-in)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Extension Processes:</strong>
+                            <ul>
+                                <li>One per extension or group of extensions</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <p><strong>Communication Mechanism:</strong> Processes communicate via:</p>
+                    <ul>
+                        <li><strong>IPC (Inter-Process Communication):</strong> Mojo framework (replaced older Chrome IPC)</li>
+                        <li><strong>Shared Memory:</strong> For large data transfers (images, video frames)</li>
+                        <li><strong>Broker Process:</strong> Browser process acts as broker for sandboxed processes</li>
+                    </ul>
+                    
+                    <p><strong>Security Improvements:</strong></p>
+                    <ol>
+                        <li><strong>Sandboxing:</strong>
+                            <ul>
+                                <li>Renderer processes run in a sandbox with minimal privileges</li>
+                                <li>Cannot directly access filesystem, most system calls, or other processes</li>
+                                <li>Even if malicious code executes in renderer, damage is contained</li>
+                                <li>Uses OS-level sandboxing: Windows Job Objects, Linux namespaces/seccomp, macOS sandbox_exec</li>
+                            </ul>
+                        </li>
+                        <li><strong>Site Isolation (since Chrome 67):</strong>
+                            <ul>
+                                <li>Different sites run in different processes (cross-site iframes too)</li>
+                                <li>Prevents Spectre-like attacks that could bypass same-process boundaries</li>
+                                <li>Each site gets its own process with separate address space</li>
+                            </ul>
+                        </li>
+                        <li><strong>Privilege Separation:</strong>
+                            <ul>
+                                <li>High-privilege operations (file access, network) handled by browser process</li>
+                                <li>Renderer processes must request these via IPC</li>
+                                <li>Browser process validates and sanitizes requests</li>
+                            </ul>
+                        </li>
+                        <li><strong>Reduced Attack Surface:</strong>
+                            <ul>
+                                <li>Complex components (PDF renderer, media codecs) in separate processes</li>
+                                <li>Vulnerability in one component doesn't compromise whole browser</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <p><strong>Stability Improvements:</strong></p>
+                    <ol>
+                        <li><strong>Process Isolation:</strong>
+                            <ul>
+                                <li>Crash in one tab doesn't affect other tabs or browser UI</li>
+                                <li>Browser process can restart crashed renderer</li>
+                                <li>Users see "Aw, Snap!" instead of whole browser crashing</li>
+                            </ul>
+                        </li>
+                        <li><strong>Memory Protection:</strong>
+                            <ul>
+                                <li>Each process has separate address space</li>
+                                <li>Memory corruption in one renderer cannot affect others</li>
+                                <li>OS memory protection works at process boundaries</li>
+                            </ul>
+                        </li>
+                        <li><strong>Resource Limits:</strong>
+                            <ul>
+                                <li>OS can kill misbehaving processes individually</li>
+                                <li>Memory-hungry tabs can be terminated without killing browser</li>
+                            </ul>
+                        </li>
+                        <li><strong>Responsiveness:</strong>
+                            <ul>
+                                <li>Heavy JavaScript in one tab doesn't freeze UI</li>
+                                <li>Browser process remains responsive even if renderer hangs</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <p><strong>Comparison with Single-Process Browsers:</strong></p>
+                    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background-color: #e3f2fd;">
+                            <th style="padding: 10px; border: 1px solid #bbb;">Aspect</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">Single-Process Browser</th>
+                            <th style="padding: 10px; border: 1px solid #bbb;">Chrome Multi-Process</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Crash Impact</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Whole browser crashes</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Only affected tab crashes</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Security</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Vulnerability compromises everything</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Sandbox contains damage</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Memory Usage</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Lower (shared resources)</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Higher (per-process overhead)</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Responsiveness</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">One heavy site can freeze UI</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">UI remains responsive</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;"><strong>Complexity</strong></td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Simpler architecture</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">Complex IPC and coordination</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>Trade-offs and Challenges:</strong></p>
+                    <ul>
+                        <li><strong>Higher Memory Usage:</strong> Each process has separate overhead (memory, IPC)
+                            <ul>
+                                <li>Chrome uses ~30-100MB per tab</li>
+                                <li>Mitigation: Process pooling, site grouping, memory compression</li>
+                            </ul>
+                        </li>
+                        <li><strong>IPC Overhead:</strong> Communication between processes is slower than in-process calls
+                            <ul>
+                                <li>Optimized with shared memory for large data</li>
+                                <li>Mojo IPC designed for performance</li>
+                            </ul>
+                        </li>
+                        <li><strong>Complexity:</strong> Much harder to develop and debug
+                            <ul>
+                                <li>Race conditions across processes</li>
+                                <li>IPC protocol design and versioning</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <p><strong>Industry Impact:</strong></p>
+                    <ol>
+                        <li><strong>All major browsers adopted multi-process:</strong> Firefox (Electrolysis project), Safari, Edge</li>
+                        <li><strong>Inspired other applications:</strong> VS Code, Slack, Discord use similar architectures</li>
+                        <li><strong>Raised security expectations:</strong> Users now expect sandboxing and tab isolation</li>
+                        <li><strong>Changed web standards:</strong> Features designed with process isolation in mind</li>
+                    </ol>
+                    
+                    <p><strong>Future Evolution:</strong></p>
+                    <ul>
+                        <li><strong>Site Isolation by default:</strong> Already implemented</li>
+                        <li><strong>Out-of-Process iframes (OOPIF):</strong> Further isolation</li>
+                        <li><strong>Partitioned Storage:</strong> Cookies, cache partitioned per site</li>
+                        <li><strong>Service Worker isolation:</strong> Separate processes for background workers</li>
+                    </ul>
+                    <p>Chrome's architecture demonstrates how OS process management concepts (isolation, IPC, resource limits) can be applied at application level to dramatically improve security and stability.</p>
+                </div>
+            </div>
+            
+            <!-- MCQ Questions Section -->
+            <div class="section">
+                <h2 class="section-title">Multiple-Choice Questions & Solutions</h2>
+                
+                <div class="mcq-container">
+                    <!-- MCQ 1 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">1. What is a process?</div>
+                        <div class="mcq-options">
+                            A) A passive file on disk<br>
+                            B) <strong>A program in execution</strong><br>
+                            C) A hardware thread<br>
+                            D) A kernel routine
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (A program in execution)</div>
+                    </div>
+                    
+                    <!-- MCQ 2 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">2. Which section contains global variables?</div>
+                        <div class="mcq-options">
+                            A) Stack<br>
+                            B) Text<br>
+                            C) <strong>Data</strong><br>
+                            D) Heap
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Data)</div>
+                    </div>
+                    
+                    <!-- MCQ 3 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">3. Which process state means "waiting for CPU"?</div>
+                        <div class="mcq-options">
+                            A) Running<br>
+                            B) New<br>
+                            C) <strong>Ready</strong><br>
+                            D) Terminated
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Ready)</div>
+                    </div>
+                    
+                    <!-- MCQ 4 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">4. Which of the following is <strong>not</strong> stored in the Process Control Block (PCB)?</div>
+                        <div class="mcq-options">
+                            A) Program Counter<br>
+                            B) CPU Registers<br>
+                            C) <strong>Cache Memory</strong><br>
+                            D) I/O Status
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Cache Memory)</div>
+                    </div>
+                    
+                    <!-- MCQ 5 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">5. Which memory component grows dynamically during program execution?</div>
+                        <div class="mcq-options">
+                            A) Stack<br>
+                            B) <strong>Heap</strong><br>
+                            C) Data<br>
+                            D) Text
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Heap)</div>
+                    </div>
+                    
+                    <!-- MCQ 6 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">6. In Linux, pid refers to:</div>
+                        <div class="mcq-options">
+                            A) Parent process ID<br>
+                            B) <strong>Process identifier</strong><br>
+                            C) CPU core number<br>
+                            D) Priority value
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Process identifier)</div>
+                    </div>
+                    
+                    <!-- MCQ 7 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">7. Which scheduler runs most frequently?</div>
+                        <div class="mcq-options">
+                            A) Long-term scheduler<br>
+                            B) Medium-term scheduler<br>
+                            C) <strong>Short-term scheduler</strong><br>
+                            D) Foreground scheduler
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Short-term scheduler)</div>
+                    </div>
+                    
+                    <!-- MCQ 8 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">8. Which queue stores all processes in the system?</div>
+                        <div class="mcq-options">
+                            A) Ready Queue<br>
+                            B) Device Queue<br>
+                            C) <strong>Job Queue</strong><br>
+                            D) Wait Queue
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Job Queue)</div>
+                    </div>
+                    
+                    <!-- MCQ 9 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">9. Which scheduler swaps processes to disk to reduce multiprogramming?</div>
+                        <div class="mcq-options">
+                            A) Short-term scheduler<br>
+                            B) <strong>Medium-term scheduler</strong><br>
+                            C) Long-term scheduler<br>
+                            D) Foreground scheduler
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Medium-term scheduler)</div>
+                    </div>
+                    
+                    <!-- MCQ 10 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">10. Why is context switching considered overhead?</div>
+                        <div class="mcq-options">
+                            A) CPU runs faster during switching<br>
+                            B) <strong>No useful work is done during the switch</strong><br>
+                            C) Registers are deleted<br>
+                            D) PCB is destroyed
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (No useful work is done during the switch)</div>
+                    </div>
+                    
+                    <!-- MCQ 11 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">11. Which UNIX system call is used to create a new process?</div>
+                        <div class="mcq-options">
+                            A) create()<br>
+                            B) <strong>fork()</strong><br>
+                            C) exec()<br>
+                            D) spawn()
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (fork())</div>
+                    </div>
+                    
+                    <!-- MCQ 12 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">12. Which system call replaces a process's memory space with a new program?</div>
+                        <div class="mcq-options">
+                            A) fork()<br>
+                            B) <strong>exec()</strong><br>
+                            C) kill()<br>
+                            D) exit()
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (exec())</div>
+                    </div>
+                    
+                    <!-- MCQ 13 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">13. A process that has terminated but still occupies an entry in the process table is called:</div>
+                        <div class="mcq-options">
+                            A) <strong>Zombie</strong><br>
+                            B) Orphan<br>
+                            C) Daemon<br>
+                            D) Kernel thread
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (Zombie)</div>
+                    </div>
+                    
+                    <!-- MCQ 14 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">14. Which IPC mechanism uses shared variables?</div>
+                        <div class="mcq-options">
+                            A) Pipes<br>
+                            B) <strong>Shared Memory</strong><br>
+                            C) Message Passing<br>
+                            D) Sockets
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Shared Memory)</div>
+                    </div>
+                    
+                    <!-- MCQ 15 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">15. Which IPC mechanism does not rely on shared memory?</div>
+                        <div class="mcq-options">
+                            A) Shared Memory<br>
+                            B) <strong>Message Passing</strong><br>
+                            C) POSIX<br>
+                            D) Buffering
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Message Passing)</div>
+                    </div>
+                    
+                    <!-- MCQ 16 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">16. In the producer-consumer shared memory problem, if n = out, the buffer is:</div>
+                        <div class="mcq-options">
+                            A) Full<br>
+                            B) <strong>Empty</strong><br>
+                            C) Overflowing<br>
+                            D) Invalid
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Empty)</div>
+                    </div>
+                    
+                    <!-- MCQ 17 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">17. Which communication method uses send() and receive() operations?</div>
+                        <div class="mcq-options">
+                            A) <strong>Message Passing</strong><br>
+                            B) Shared Memory<br>
+                            C) Forking<br>
+                            D) Paging
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (Message Passing)</div>
+                    </div>
+                    
+                    <!-- MCQ 18 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">18. A mailbox is used for which type of communication?</div>
+                        <div class="mcq-options">
+                            A) Direct communication<br>
+                            B) <strong>Indirect communication</strong><br>
+                            C) Shared memory<br>
+                            D) Multithreading
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Indirect communication)</div>
+                    </div>
+                    
+                    <!-- MCQ 19 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">19. In blocking send mode, the sender:</div>
+                        <div class="mcq-options">
+                            A) Continues execution immediately<br>
+                            B) <strong>Waits until the message is received</strong><br>
+                            C) Terminates<br>
+                            D) Loses the message
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Waits until the message is received)</div>
+                    </div>
+                    
+                    <!-- MCQ 20 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">20. A zero-capacity message queue implies:</div>
+                        <div class="mcq-options">
+                            A) Infinite buffer<br>
+                            B) <strong>Rendezvous-style communication</strong><br>
+                            C) Deadlock<br>
+                            D) Lossy communication
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Rendezvous-style communication)</div>
+                    </div>
+                    
+                    <!-- MCQ 21 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">21. POSIX shared memory uses which function?</div>
+                        <div class="mcq-options">
+                            A) <strong>shm_open()</strong><br>
+                            B) fork()<br>
+                            C) socket()<br>
+                            D) fopen()
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (shm_open())</div>
+                    </div>
+                    
+                    <!-- MCQ 22 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">22. Mach IPC uses which function for sending messages?</div>
+                        <div class="mcq-options">
+                            A) shm_open()<br>
+                            B) <strong>msg_send()</strong><br>
+                            C) pipe()<br>
+                            D) thread_send()
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (msg_send())</div>
+                    </div>
+                    
+                    <!-- MCQ 23 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">23. Windows uses which mechanism for inter-process messaging?</div>
+                        <div class="mcq-options">
+                            A) <strong>LPC (Local Procedure Call)</strong><br>
+                            B) RPC<br>
+                            C) UDP<br>
+                            D) POSIX
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (LPC - Local Procedure Call)</div>
+                    </div>
+                    
+                    <!-- MCQ 24 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">24. A socket is uniquely identified using:</div>
+                        <div class="mcq-options">
+                            A) Only IP address<br>
+                            B) Only port number<br>
+                            C) <strong>IP address + Port number</strong><br>
+                            D) Process ID
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (IP address + Port number)</div>
+                    </div>
+                    
+                    <!-- MCQ 25 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">25. TCP sockets are:</div>
+                        <div class="mcq-options">
+                            A) Connectionless<br>
+                            B) Datagram-based<br>
+                            C) <strong>Stream-based</strong><br>
+                            D) Multicast only
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Stream-based)</div>
+                    </div>
+                    
+                    <!-- MCQ 26 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">26. In RPC, stubs are responsible for:</div>
+                        <div class="mcq-options">
+                            A) Page fault handling<br>
+                            B) <strong>Client-server communication</strong><br>
+                            C) Context switching<br>
+                            D) Scheduling
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Client-server communication)</div>
+                    </div>
+                    
+                    <!-- MCQ 27 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">27. Ordinary pipes require:</div>
+                        <div class="mcq-options">
+                            A) Network connections<br>
+                            B) <strong>Parent-child relationship</strong><br>
+                            C) Mailboxes<br>
+                            D) RPC setup
+                        </div>
+                        <div class="correct-answer">Correct Answer: B (Parent-child relationship)</div>
+                    </div>
+                    
+                    <!-- MCQ 28 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">28. Named pipes allow communication between:</div>
+                        <div class="mcq-options">
+                            A) Only parent and child<br>
+                            B) Only kernel-level threads<br>
+                            C) <strong>Unrelated processes</strong><br>
+                            D) Processes on different machines
+                        </div>
+                        <div class="correct-answer">Correct Answer: C (Unrelated processes)</div>
+                    </div>
+                    
+                    <!-- MCQ 29 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">29. Which IPC mechanism is <strong>unidirectional by default</strong>?</div>
+                        <div class="mcq-options">
+                            A) <strong>Ordinary Pipe</strong><br>
+                            B) Socket<br>
+                            C) RPC<br>
+                            D) Thread
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (Ordinary Pipe)</div>
+                    </div>
+                    
+                    <!-- MCQ 30 -->
+                    <div class="mcq-card">
+                        <div class="mcq-question">30. Which scheduler balances the mix of I/O-bound and CPU-bound processes?</div>
+                        <div class="mcq-options">
+                            A) <strong>Long-term scheduler</strong><br>
+                            B) Short-term scheduler<br>
+                            C) Medium-term scheduler<br>
+                            D) Foreground scheduler
+                        </div>
+                        <div class="correct-answer">Correct Answer: A (Long-term scheduler)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Operating Systems - Sheet #3 Solutions | 2025/2026 By / Gazaliano Web</p>
+        </div>
+    </div>
+</body>
+</html>
